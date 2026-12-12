@@ -16562,7 +16562,8 @@ function applyUiLayout(id){
 // beside the map title at the top-left; clicking it opens a menu whose items
 // cascade like a classic start menu: Maps lists every saved map (click to
 // load), Templates drills down through categories to individual templates
-// (click to create), and Open source links out to GitHub and the MindSpark GPT.
+// (click to create), and Open source links out to GitHub and the MindSpark
+// plugin for ChatGPT.
 let _minimalMenuWired=false;
 function ensureMinimalMenu(){
   const topbar=document.querySelector('.topbar');
@@ -16579,7 +16580,7 @@ function ensureMinimalMenu(){
   menu.id='minimalMenu'; menu.className='minimal-menu'; menu.hidden=true;
   const GH_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.57 9.57 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>';
   const BRAIN_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8zm-3.5 9.5l3-3 3 3-1.5 1.5-1.5-1.5-1.5 1.5z"/></svg>';
-  // The launcher mirrors the sidebar's icons: the robot is MindSpark GPT, the brain is Memory Studio.
+  // The launcher mirrors the sidebar's icons: the robot is MindSpark for ChatGPT, the brain is Memory Studio.
   const BOT_SVG='<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M11 2h2v3h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM7 7a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm2 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM1 10h2v4H1zm20 0h2v4h-2z"/></svg>';
   const BUG_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8zm-1 4h2v6h-2zm0 8h2v2h-2z"/></svg>';
   menu.innerHTML=
@@ -16755,7 +16756,7 @@ function minimalSubPlacement(rect, subW, subH, vw, vh, menuLeft, menuRight){
   // Open-source cascade.
   const ghSub=makeSub('minimalGhSub',
     '<a class="mm-item" data-ref="ghRepoLink"><span class="mm-ic">'+GH_SVG+'</span><span class="mm-lbl">GitHub</span></a>'+
-    '<a class="mm-item" data-ref="gptLink"><span class="mm-ic">'+BOT_SVG+'</span><span class="mm-lbl">MindSpark GPT</span></a>'+
+    '<a class="mm-item" data-ref="gptLink"><span class="mm-ic">'+BOT_SVG+'</span><span class="mm-lbl">MindSpark for ChatGPT</span></a>'+
     '<a class="mm-item" data-ref="memoryStudioLink"><span class="mm-ic">'+BRAIN_SVG+'</span><span class="mm-lbl">Mapped it? Now memorize it</span></a>'+
     '<a class="mm-item" data-ref="ghIssueLink"><span class="mm-ic">'+BUG_SVG+'</span><span class="mm-lbl">Report bug</span></a>');
   ghSub.addEventListener('click',e=>{
